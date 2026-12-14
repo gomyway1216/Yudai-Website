@@ -12,9 +12,11 @@ updates:
       - "dependencies"
       - "npm"
     groups:
-      # Group ALL npm version updates (minor/patch/major) into a single PR
+      # Group minor and patch version updates into a single PR; majors land as
+      # individual PRs so breaking changes can be reviewed and tested separately
       npm-version-updates:
         applies-to: version-updates
+        update-types: ["minor", "patch"]
         patterns:
           - "*"
       # Group ALL npm security updates into a single PR
@@ -34,6 +36,7 @@ updates:
     groups:
       actions-version-updates:
         applies-to: version-updates
+        update-types: ["minor", "patch"]
         patterns:
           - "*"
       actions-security-updates:
